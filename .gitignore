@@ -13,5 +13,5 @@ next-env.d.ts
 .env*
 
 # local working files (original photos stay on your Mac, the site uses public/projects)
-/photos of projects/
+# /photos of projects/
 /.check/
