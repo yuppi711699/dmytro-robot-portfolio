@@ -1,0 +1,246 @@
+{
+  "bob-desk-robot": {
+    "photos": [
+      {
+        "file": "bob-desk-robot-01.jpg",
+        "original": "photos of projects/bob/photo_2026-12-20_13-09-40.jpg"
+      },
+      {
+        "file": "bob-desk-robot-02.jpg",
+        "original": "photos of projects/bob/photo_2026-12-20_13-09-37.jpg"
+      }
+    ],
+    "videos": []
+  },
+  "smart-container": {
+    "photos": [
+      {
+        "file": "smart-container-01.jpg",
+        "original": "photos of projects/container device/photo_2026-12-20_13-09-09.jpg"
+      },
+      {
+        "file": "smart-container-02.jpg",
+        "original": "photos of projects/container device/photo_2026-12-20_13-08-48.jpg"
+      },
+      {
+        "file": "smart-container-03.jpg",
+        "original": "photos of projects/container device/photo_2026-12-20_13-08-56.jpg"
+      },
+      {
+        "file": "smart-container-04.jpg",
+        "original": "photos of projects/container device/photo_2026-12-20_13-08-44.jpg"
+      },
+      {
+        "file": "smart-container-05.jpg",
+        "original": "photos of projects/container device/photo_2026-12-20_13-08-47.jpg"
+      },
+      {
+        "file": "smart-container-06.jpg",
+        "original": "photos of projects/container device/photo_2026-12-20_13-08-46.jpg"
+      },
+      {
+        "file": "smart-container-07.jpg",
+        "original": "photos of projects/container device/photo_2026-12-20_13-09-28.jpg"
+      },
+      {
+        "file": "smart-container-08.jpg",
+        "original": "photos of projects/container device/photo_2026-12-20_13-09-12.jpg"
+      }
+    ],
+    "videos": []
+  },
+  "darth-vader-robot": {
+    "photos": [
+      {
+        "file": "darth-vader-robot-01.jpg",
+        "original": "photos of projects/dart veider/photo_2026-12-20_13-10-15.jpg"
+      }
+    ],
+    "videos": [
+      {
+        "file": "darth-vader-robot-video-01.mp4",
+        "poster": "darth-vader-robot-video-01-poster.jpg",
+        "original": "photos of projects/dart veider/video_2026-12-20_13-09-44.mp4"
+      },
+      {
+        "file": "darth-vader-robot-video-02.mp4",
+        "poster": "darth-vader-robot-video-02-poster.jpg",
+        "original": "photos of projects/dart veider/video_2026-12-20_13-09-55.mp4"
+      },
+      {
+        "file": "darth-vader-robot-video-03.mp4",
+        "poster": "darth-vader-robot-video-03-poster.jpg",
+        "original": "photos of projects/dart veider/video_2026-12-20_13-10-03.mp4"
+      },
+      {
+        "file": "darth-vader-robot-video-04.mp4",
+        "poster": "darth-vader-robot-video-04-poster.jpg",
+        "original": "photos of projects/dart veider/video_2026-12-20_13-10-07.mp4"
+      }
+    ]
+  },
+  "mobile-robot-platforms": {
+    "photos": [
+      {
+        "file": "mobile-robot-platforms-01.jpg",
+        "original": "photos of projects/mobile robot/photo_2026-12-20_13-15-17.jpg"
+      },
+      {
+        "file": "mobile-robot-platforms-02.jpg",
+        "original": "photos of projects/mobile robot/photo_2026-12-20_13-15-18.jpg"
+      },
+      {
+        "file": "mobile-robot-platforms-03.jpg",
+        "original": "photos of projects/mobile robot/photo_2026-12-20_13-20-59.jpg"
+      },
+      {
+        "file": "mobile-robot-platforms-04.jpg",
+        "original": "photos of projects/mobile robot/photo_2026-12-20_13-20-51.jpg"
+      },
+      {
+        "file": "mobile-robot-platforms-05.jpg",
+        "original": "photos of projects/mobile robot/photo_2026-12-20_13-20-39.jpg"
+      },
+      {
+        "file": "mobile-robot-platforms-06.jpg",
+        "original": "photos of projects/mobile robot/photo_2026-12-20_13-15-16.jpg"
+      },
+      {
+        "file": "mobile-robot-platforms-07.jpg",
+        "original": "photos of projects/mobile robot/photo_2026-12-20_13-20-38.jpg"
+      },
+      {
+        "file": "mobile-robot-platforms-08.jpg",
+        "original": "photos of projects/mobile robot/photo_2026-12-20_13-21-02.jpg"
+      },
+      {
+        "file": "mobile-robot-platforms-09.jpg",
+        "original": "photos of projects/mobile robot/photo_2026-12-20_13-21-07.jpg"
+      }
+    ],
+    "videos": []
+  },
+  "multispectral-analyzer": {
+    "photos": [
+      {
+        "file": "multispectral-analyzer-01.jpg",
+        "original": "photos of projects/multispectral analizator/photo_2026-12-20_13-15-14.jpg"
+      },
+      {
+        "file": "multispectral-analyzer-02.jpg",
+        "original": "photos of projects/multispectral analizator/photo_2026-12-20_13-15-13.jpg"
+      },
+      {
+        "file": "multispectral-analyzer-03.jpg",
+        "original": "photos of projects/multispectral analizator/photo_2026-12-20_13-20-28.jpg"
+      },
+      {
+        "file": "multispectral-analyzer-04.jpg",
+        "original": "photos of projects/multispectral analizator/photo_2026-12-20_13-20-31.jpg"
+      },
+      {
+        "file": "multispectral-analyzer-05.jpg",
+        "original": "photos of projects/multispectral analizator/photo_2026-12-20_13-20-32.jpg"
+      },
+      {
+        "file": "multispectral-analyzer-06.jpg",
+        "original": "photos of projects/multispectral analizator/photo_2026-12-20_13-20-26.jpg"
+      }
+    ],
+    "videos": []
+  },
+  "pneumatic-robot": {
+    "photos": [
+      {
+        "file": "pneumatic-robot-01.jpg",
+        "original": "photos of projects/pneumatic robot/photo_2026-12-20_13-15-19.jpg"
+      },
+      {
+        "file": "pneumatic-robot-02.jpg",
+        "original": "photos of projects/pneumatic robot/photo_2026-12-20_13-21-27.jpg"
+      },
+      {
+        "file": "pneumatic-robot-03.jpg",
+        "original": "photos of projects/pneumatic robot/photo_2026-12-20_13-21-34.jpg"
+      },
+      {
+        "file": "pneumatic-robot-04.jpg",
+        "original": "photos of projects/pneumatic robot/photo_2026-12-20_13-21-15.jpg"
+      }
+    ],
+    "videos": []
+  },
+  "raim-animatronic-mannequin": {
+    "photos": [
+      {
+        "file": "raim-animatronic-mannequin-01.jpg",
+        "original": "photos of projects/RAIM/photo_2026-12-20_13-15-29.jpg"
+      },
+      {
+        "file": "raim-animatronic-mannequin-02.jpg",
+        "original": "photos of projects/RAIM/photo_2026-12-20_13-15-30.jpg"
+      },
+      {
+        "file": "raim-animatronic-mannequin-03.jpg",
+        "original": "photos of projects/RAIM/photo_2026-12-20_13-15-24.jpg"
+      },
+      {
+        "file": "raim-animatronic-mannequin-04.jpg",
+        "original": "photos of projects/RAIM/photo_2026-12-20_13-15-25.jpg"
+      },
+      {
+        "file": "raim-animatronic-mannequin-05.jpg",
+        "original": "photos of projects/RAIM/photo_2026-12-20_13-15-11.jpg"
+      },
+      {
+        "file": "raim-animatronic-mannequin-06.jpg",
+        "original": "photos of projects/RAIM/photo_2026-12-20_13-15-23.jpg"
+      },
+      {
+        "file": "raim-animatronic-mannequin-07.jpg",
+        "original": "photos of projects/RAIM/photo_2026-12-20_13-15-22.jpg"
+      },
+      {
+        "file": "raim-animatronic-mannequin-08.jpg",
+        "original": "photos of projects/RAIM/photo_2026-12-20_13-15-20.jpg"
+      }
+    ],
+    "videos": [
+      {
+        "file": "raim-animatronic-mannequin-video-01.mp4",
+        "poster": "raim-animatronic-mannequin-video-01-poster.jpg",
+        "original": "photos of projects/RAIM/video_2026-12-20_13-15-21.mp4"
+      }
+    ]
+  },
+  "printer-ventilation": {
+    "photos": [
+      {
+        "file": "printer-ventilation-01.jpg",
+        "original": "photos of projects/ventilation system/photo_2026-12-20_13-09-02.jpg"
+      },
+      {
+        "file": "printer-ventilation-02.jpg",
+        "original": "photos of projects/ventilation system/photo_2026-12-20_13-08-35.jpg"
+      },
+      {
+        "file": "printer-ventilation-03.jpg",
+        "original": "photos of projects/ventilation system/photo_2026-12-20_13-08-38.jpg"
+      },
+      {
+        "file": "printer-ventilation-04.jpg",
+        "original": "photos of projects/ventilation system/photo_2026-12-20_13-08-30.jpg"
+      }
+    ],
+    "videos": []
+  },
+  "bluetooth-sound-controller": {
+    "photos": [
+      {
+        "file": "bluetooth-sound-controller-01.jpg",
+        "original": "photos of projects/bluetooth sound control device/photo_2026-12-20_13-21-28.jpg"
+      }
+    ],
+    "videos": []
+  }
+}

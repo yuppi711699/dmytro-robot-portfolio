@@ -1,0 +1,17 @@
+# dependencies
+/node_modules
+
+# next.js
+/.next/
+/out/
+next-env.d.ts
+*.tsbuildinfo
+
+# misc
+.DS_Store
+.vercel
+.env*
+
+# local working files (original photos stay on your Mac, the site uses public/projects)
+/photos of projects/
+/.check/
