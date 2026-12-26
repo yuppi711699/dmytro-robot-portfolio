@@ -26,7 +26,7 @@ export const projects: Project[] = [
   {
     slug: "bob-companion-robot",
     media: "bob-desk-robot",
-    title: "Bob — CyberSixSeven",
+    title: "Bob — Education robot",
     subtitle: "ESP32 companion robot on an event-driven learning platform",
     summary:
       "A 3D-printed desk robot that reacts when a student answers a question. Behind it: a secure MQTT link, Spring Boot and Kotlin services, an AWS pipeline and two Next.js apps.",
@@ -35,7 +35,7 @@ export const projects: Project[] = [
     cover: 0,
     overview: [
       "Students answer questions in a web app. The server scores each attempt — the browser never sends a score — and publishes an event. Within seconds Bob reacts on the desk: his eyes squint and sparkle with a short tune for a correct answer, or he sways and blinks encouragingly for a wrong one. No red, no X, no frown.",
-      "Bob is the physical end of the CyberSixSeven platform. The same event also triggers a service that generates a personal 3D-printable accessory (an STL file) for the result.",
+      "Bob is the physical end of the educational platform. The same event also triggers a service that generates a personal 3D-printable accessory (an STL file) for the result.",
     ],
     built: [
       "ESP32 firmware in C++ (PlatformIO): Wi-Fi, NTP time sync, then MQTT over mutual TLS with client certificates — no insecure fallback.",
@@ -75,7 +75,7 @@ export const projects: Project[] = [
       "Next.js",
       "3D printing",
     ],
-    links: [{ label: "Source on GitHub", href: "https://github.com/yuppi711699/CyberSixSeven" }],
+    // links: [{ label: "Source on GitHub", href: "https://github.com/yuppi711699/CyberSixSeven" }],
   },
   {
     slug: "container-device-system",
