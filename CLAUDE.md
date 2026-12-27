@@ -25,7 +25,7 @@ Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 4 · framer-mo
 |---|---|
 | `content/profile.ts` | Name, headline, roles, summary, stats, contacts, pipeline layers, skills, experience, recognition, certifications, education |
 | `content/projects.ts` | All 9 projects (order = display order; `featured: true` = big cards). Fields: slug, media folder, title, subtitle, summary, year, role, context, cover index, overview, built, architecture (flow nodes), stack, recognition, links, note |
-| `content/media.ts` | GENERATED list of photos/videos with pixel sizes per folder in `public/projects/`. Regenerate when files change (script in docs/HANDOFF.md) |
+| `content/media.ts` | GENERATED list of photos/videos with pixel sizes per folder in `public/projects/`, written by `scripts/generate-media.mjs`. It runs automatically before `npm run dev` / `npm run build`; after adding, renaming or deleting photos while the dev server runs, run `npm run media`. Never edit by hand. A project's `cover` is an index into its folder's photos sorted by name |
 | `public/projects/<folder>/` | Web-ready photos (`<folder>-NN.jpg`), compressed videos (`<folder>-video-NN.mp4`) and posters (`-poster.jpg`) |
 | `app/page.tsx` | Home: Hero → Projects → Pipeline ("How I build") + Technologies side by side → Experience + Recognition side by side → Footer |
 | `app/projects/[slug]/page.tsx` | Project page: facts, hero with blurred backdrop, overview, stack, recognition, gallery (user wants it right under overview/stack), "What I built", flow diagram, prev/next |

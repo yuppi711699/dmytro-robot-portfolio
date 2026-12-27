@@ -1,4 +1,5 @@
-// Generated from public/projects — image sizes for next/image.
+// Generated from public/projects by scripts/generate-media.mjs — image sizes for next/image.
+// Don't edit by hand: it is rewritten before every `npm run dev` and `npm run build` (or run `npm run media`).
 export type Photo = { src: string; w: number; h: number };
 export type Video = { src: string; poster: string; w: number; h: number };
 
@@ -32,13 +33,13 @@ export const media: Record<string, { photos: Photo[]; videos: Video[] }> = {
     "photos": [
       {
         "src": "/projects/darth-vader-robot/darth-vader-robot-01.jpg",
-        "w": 1200,
-        "h": 675
-      },
-      {
-        "src": "/projects/darth-vader-robot/darth-vader-robot-02.jpg",
         "w": 1120,
         "h": 630
+      },
+      {
+        "src": "/projects/darth-vader-robot/darth-vader-robot-03.jpeg",
+        "w": 1200,
+        "h": 675
       }
     ],
     "videos": [
@@ -77,13 +78,8 @@ export const media: Record<string, { photos: Photo[]; videos: Video[] }> = {
       },
       {
         "src": "/projects/mobile-robot-platforms/mobile-robot-platforms-02.jpg",
-        "w": 1280,
-        "h": 853
-      },
-      {
-        "src": "/projects/mobile-robot-platforms/mobile-robot-platforms-03.jpg",
-        "w": 1280,
-        "h": 853
+        "w": 960,
+        "h": 990
       },
       {
         "src": "/projects/mobile-robot-platforms/mobile-robot-platforms-04.jpg",
@@ -96,24 +92,9 @@ export const media: Record<string, { photos: Photo[]; videos: Video[] }> = {
         "h": 664
       },
       {
-        "src": "/projects/mobile-robot-platforms/mobile-robot-platforms-06.jpg",
-        "w": 1020,
-        "h": 680
-      },
-      {
         "src": "/projects/mobile-robot-platforms/mobile-robot-platforms-07.jpg",
         "w": 1280,
         "h": 720
-      },
-      {
-        "src": "/projects/mobile-robot-platforms/mobile-robot-platforms-08.jpg",
-        "w": 960,
-        "h": 990
-      },
-      {
-        "src": "/projects/mobile-robot-platforms/mobile-robot-platforms-09.jpg",
-        "w": 1160,
-        "h": 885
       }
     ],
     "videos": []
@@ -122,11 +103,6 @@ export const media: Record<string, { photos: Photo[]; videos: Video[] }> = {
     "photos": [
       {
         "src": "/projects/multispectral-analyzer/multispectral-analyzer-01.jpg",
-        "w": 1120,
-        "h": 840
-      },
-      {
-        "src": "/projects/multispectral-analyzer/multispectral-analyzer-02.jpg",
         "w": 1280,
         "h": 868
       },
@@ -137,17 +113,12 @@ export const media: Record<string, { photos: Photo[]; videos: Video[] }> = {
       },
       {
         "src": "/projects/multispectral-analyzer/multispectral-analyzer-04.jpg",
-        "w": 1080,
-        "h": 720
+        "w": 1120,
+        "h": 840
       },
       {
         "src": "/projects/multispectral-analyzer/multispectral-analyzer-05.jpg",
         "w": 1200,
-        "h": 720
-      },
-      {
-        "src": "/projects/multispectral-analyzer/multispectral-analyzer-06.jpg",
-        "w": 960,
         "h": 720
       }
     ],
@@ -206,44 +177,29 @@ export const media: Record<string, { photos: Photo[]; videos: Video[] }> = {
   "raim-animatronic-mannequin": {
     "photos": [
       {
-        "src": "/projects/raim-animatronic-mannequin/raim-animatronic-mannequin-01.jpg",
-        "w": 720,
-        "h": 1200
+        "src": "/projects/raim-animatronic-mannequin/raim-animatronic-mannequin-01.png",
+        "w": 1214,
+        "h": 1520
       },
       {
-        "src": "/projects/raim-animatronic-mannequin/raim-animatronic-mannequin-02.jpg",
-        "w": 720,
-        "h": 1240
+        "src": "/projects/raim-animatronic-mannequin/raim-animatronic-mannequin-02.jpeg",
+        "w": 761,
+        "h": 1312
       },
       {
-        "src": "/projects/raim-animatronic-mannequin/raim-animatronic-mannequin-03.jpg",
-        "w": 720,
-        "h": 960
+        "src": "/projects/raim-animatronic-mannequin/raim-animatronic-mannequin-03.jpeg",
+        "w": 896,
+        "h": 1120
       },
       {
-        "src": "/projects/raim-animatronic-mannequin/raim-animatronic-mannequin-04.jpg",
-        "w": 540,
-        "h": 890
+        "src": "/projects/raim-animatronic-mannequin/raim-animatronic-mannequin-04.jpeg",
+        "w": 864,
+        "h": 1152
       },
       {
-        "src": "/projects/raim-animatronic-mannequin/raim-animatronic-mannequin-05.jpg",
-        "w": 720,
-        "h": 900
-      },
-      {
-        "src": "/projects/raim-animatronic-mannequin/raim-animatronic-mannequin-06.jpg",
-        "w": 920,
-        "h": 690
-      },
-      {
-        "src": "/projects/raim-animatronic-mannequin/raim-animatronic-mannequin-07.jpg",
-        "w": 1130,
-        "h": 660
-      },
-      {
-        "src": "/projects/raim-animatronic-mannequin/raim-animatronic-mannequin-08.jpg",
-        "w": 1138,
-        "h": 640
+        "src": "/projects/raim-animatronic-mannequin/raim-animatronic-mannequin-all.jpeg",
+        "w": 1248,
+        "h": 832
       }
     ],
     "videos": [
@@ -258,24 +214,24 @@ export const media: Record<string, { photos: Photo[]; videos: Video[] }> = {
   "smart-container": {
     "photos": [
       {
-        "src": "/projects/smart-container/smart-container-01.jpg",
+        "src": "/projects/smart-container/smart-container-01.jpeg",
+        "w": 1248,
+        "h": 832
+      },
+      {
+        "src": "/projects/smart-container/smart-container-02.jpeg",
+        "w": 1248,
+        "h": 832
+      },
+      {
+        "src": "/projects/smart-container/smart-container-03.jpg",
         "w": 1165,
         "h": 720
       },
       {
-        "src": "/projects/smart-container/smart-container-02.jpg",
-        "w": 1140,
-        "h": 641
-      },
-      {
-        "src": "/projects/smart-container/smart-container-03.jpg",
+        "src": "/projects/smart-container/smart-container-04.jpg",
         "w": 1280,
         "h": 720
-      },
-      {
-        "src": "/projects/smart-container/smart-container-04.jpg",
-        "w": 720,
-        "h": 1080
       },
       {
         "src": "/projects/smart-container/smart-container-05.jpg",
