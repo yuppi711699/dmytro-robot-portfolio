@@ -3,6 +3,8 @@ import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import "./globals.css";
 import Header from "@/components/Header";
+import MotionProvider from "@/components/MotionProvider";
+import { GlassDefs } from "@/components/GlassShape";
 import { profile } from "@/content/profile";
 
 
@@ -33,8 +35,12 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         className={`${GeistSans.variable} ${GeistMono.variable} font-sans antialiased`}
         suppressHydrationWarning
       >
-        <Header />
-        {children}
+        <div aria-hidden className="ambient fixed inset-0 -z-10 pointer-events-none" />
+        <GlassDefs />
+        <MotionProvider>
+          <Header />
+          {children}
+        </MotionProvider>
       </body>
     </html>
   );

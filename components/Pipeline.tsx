@@ -10,54 +10,56 @@ const icons: Record<string, LucideIcon> = { Box, CircuitBoard, Cpu, ShieldCheck,
 export default function Pipeline() {
   const container: Variants = {
     hidden: { opacity: 0 },
-    visible: { opacity: 1, transition: { staggerChildren: 0.15 } },
+    visible: { opacity: 1, transition: { staggerChildren: 0.12 } },
   };
   const item: Variants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
+    hidden: { opacity: 0, x: -20 },
+    visible: { opacity: 1, x: 0, transition: { duration: 0.6, ease: "easeOut" } },
   };
 
   return (
-    <section id="pipeline" className="w-full max-w-7xl mx-auto px-6 md:px-8 py-16 md:py-24">
+    <section id="pipeline" className="glass rounded-3xl p-5 sm:p-8 md:p-10 h-full flex flex-col">
       <SectionTitle
+        compact
         kicker="How I build"
         title="Every layer of a connected device"
         text="Most engineers own one of these layers. I take a device through all five — so the parts fit together the first time."
       />
 
-      <div className="relative">
-        {/* Signal line with a travelling packet (desktop) */}
-        <div className="hidden lg:block absolute left-[10%] right-[10%] top-[38px] h-px bg-gradient-to-r from-emerald-500/10 via-emerald-500/40 to-cyan-500/30" />
-        <motion.div
-          className="hidden lg:block absolute top-[34px] w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_16px_4px_rgba(16,185,129,0.6)]"
-          initial={{ left: "10%" }}
-          animate={{ left: ["10%", "90%"] }}
-          transition={{ duration: 4, repeat: Infinity, ease: "easeInOut", repeatDelay: 0.6 }}
-        />
+      <div className="relative flex-1 flex flex-col">
+        {/* Signal line with a travelling packet */}
+        <div aria-hidden className="absolute left-7 top-7 bottom-7 w-px bg-gradient-to-b from-cyan-300/50 via-cyan-400/30 to-teal-300/15">
+          <motion.span
+            className="absolute left-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-cyan-300 shadow-[0_0_16px_4px_rgba(34,211,238,0.6)]"
+            initial={{ top: "0%" }}
+            animate={{ top: ["0%", "100%"] }}
+            transition={{ duration: 4, repeat: Infinity, ease: "easeInOut", repeatDelay: 0.6 }}
+          />
+        </div>
 
         <motion.ol
           variants={container}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-80px" }}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5"
+          className="relative flex-1 flex flex-col justify-between gap-5"
         >
           {profile.pipeline.map((stage, i) => {
             const Icon = icons[stage.icon] ?? Cpu;
             return (
-              <motion.li key={stage.id} variants={item} className="relative flex flex-col">
-                <div className="relative z-10 mx-auto lg:mx-0 lg:ml-[calc(50%-38px)] w-[76px] h-[76px] rounded-2xl bg-[#0b0b0b] border border-emerald-500/25 flex items-center justify-center shadow-[0_0_30px_rgba(16,185,129,0.08)]">
-                  <Icon className="w-8 h-8 text-emerald-400" />
-                  <span className="absolute -top-2 -right-2 font-mono text-[10px] text-emerald-300 bg-emerald-500/10 border border-emerald-500/30 rounded-full px-1.5 py-0.5">
+              <motion.li key={stage.id} variants={item} className="grid grid-cols-[3.5rem_1fr] gap-4 sm:gap-5 items-start">
+                <div className="relative z-10 w-14 h-14 rounded-2xl bg-[#071a21] border border-cyan-300/35 flex items-center justify-center shadow-[0_0_24px_rgba(34,211,238,0.18),inset_0_0_14px_rgba(34,211,238,0.12)]">
+                  <Icon className="w-6 h-6 text-cyan-300" />
+                  <span className="absolute -top-2 -right-2 font-mono text-[10px] text-cyan-200 bg-[#071a21] border border-cyan-300/40 rounded-md px-1.5 py-0.5 shadow-glow-sm">
                     0{i + 1}
                   </span>
                 </div>
-                <div className="mt-5 flex-1 p-6 rounded-2xl bg-white/[0.03] border border-white/[0.06] hover:border-emerald-500/20 transition-colors">
-                  <h3 className="text-lg font-semibold text-white mb-2">{stage.title}</h3>
-                  <p className="text-sm text-neutral-400 leading-relaxed mb-4">{stage.text}</p>
+                <div className="glass-inner rounded-2xl p-4 sm:p-5 transition-colors hover:border-cyan-300/25">
+                  <h3 className="text-lg font-semibold text-white mb-1.5">{stage.title}</h3>
+                  <p className="text-sm text-neutral-400 leading-relaxed mb-3">{stage.text}</p>
                   <div className="flex flex-wrap gap-1.5">
                     {stage.tools.map((t) => (
-                      <span key={t} className="px-2 py-0.5 text-[11px] font-mono text-neutral-300 bg-white/5 rounded border border-white/10">
+                      <span key={t} className="px-2 py-0.5 text-[11px] font-mono text-neutral-300 bg-cyan-50/[0.03] rounded border border-cyan-100/10">
                         {t}
                       </span>
                     ))}

@@ -8,30 +8,33 @@ import { profile } from "@/content/profile";
 
 export default function Recognition() {
   return (
-    <section id="recognition" className="w-full max-w-7xl mx-auto px-6 md:px-8 py-16 md:py-24">
-      <SectionTitle kicker="Recognition" title="Awards & certifications" />
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <section id="recognition" className="glass rounded-3xl p-5 sm:p-8 md:p-10 h-full flex flex-col">
+      <SectionTitle compact kicker="Recognition" title="Awards & certifications" />
+      <div className="flex flex-col gap-5 flex-1">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="p-8 rounded-2xl bg-white/[0.03] border border-white/[0.06]"
+          className="glass-inner rounded-2xl p-5 sm:p-6"
         >
-          <h3 className="flex items-center gap-2 font-semibold text-white mb-6">
-            <Award className="w-5 h-5 text-amber-400" /> Awards & research
+          <h3 className="flex items-center gap-3 font-semibold text-white mb-5">
+            <span className="w-9 h-9 rounded-xl flex items-center justify-center bg-amber-400/10 border border-amber-300/30 shadow-[0_0_16px_-4px_rgba(251,191,36,0.6)]">
+              <Award className="w-4.5 h-4.5 text-amber-300" />
+            </span>
+            Awards & research
           </h3>
-          <ul className="space-y-5">
+          <ul className="space-y-4">
             {profile.recognition.map((r) => {
               const external = r.href.startsWith("http");
               const inner = (
                 <>
-                  <p className="text-white group-hover:text-emerald-300 transition-colors">{r.title}</p>
+                  <p className="text-white group-hover:text-cyan-200 transition-colors">{r.title}</p>
                   <p className="text-sm text-neutral-500">{r.detail}</p>
                 </>
               );
               return (
-                <li key={r.title}>
+                <li key={r.title} className="pl-4 border-l border-cyan-300/20 hover:border-cyan-300/60 transition-colors">
                   {external ? (
                     <a href={r.href} target="_blank" rel="noreferrer" className="group block">{inner}</a>
                   ) : (
@@ -41,8 +44,8 @@ export default function Recognition() {
               );
             })}
           </ul>
-          <div className="mt-8 pt-6 border-t border-white/5 flex items-start gap-2 text-sm text-neutral-400">
-            <GraduationCap className="w-4 h-4 mt-0.5 text-neutral-500 shrink-0" />
+          <div className="mt-6 pt-5 border-t border-cyan-100/[0.07] flex items-start gap-2 text-sm text-neutral-400">
+            <GraduationCap className="w-4 h-4 mt-0.5 text-cyan-300/70 shrink-0" />
             {profile.education}
           </div>
         </motion.div>
@@ -52,16 +55,19 @@ export default function Recognition() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5, delay: 0.1 }}
-          className="p-8 rounded-2xl bg-white/[0.03] border border-white/[0.06]"
+          className="glass-inner rounded-2xl p-5 sm:p-6 flex-1"
         >
-          <h3 className="flex items-center gap-2 font-semibold text-white mb-6">
-            <BadgeCheck className="w-5 h-5 text-emerald-400" /> Certifications
+          <h3 className="flex items-center gap-3 font-semibold text-white mb-5">
+            <span className="w-9 h-9 rounded-xl flex items-center justify-center bg-cyan-400/10 border border-cyan-300/30 shadow-glow-sm">
+              <BadgeCheck className="w-4.5 h-4.5 text-cyan-300" />
+            </span>
+            Certifications
           </h3>
-          <ul className="space-y-3">
+          <ul className="divide-y divide-cyan-100/[0.06]">
             {profile.certifications.map((c) => (
-              <li key={c.name} className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
-                <span className="text-neutral-300">{c.name}</span>
-                {c.code ? <span className="font-mono text-xs text-neutral-600">{c.code}</span> : null}
+              <li key={c.name} className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 py-2.5 first:pt-0 last:pb-0">
+                <span className="text-sm text-neutral-300">{c.name}</span>
+                {c.code ? <span className="font-mono text-[11px] text-neutral-600">{c.code}</span> : null}
               </li>
             ))}
           </ul>

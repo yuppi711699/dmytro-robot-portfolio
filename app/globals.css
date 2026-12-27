@@ -1,16 +1,227 @@
 @import "tailwindcss";
 
-@layer base {
-  html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 6rem;
-  }
-  body {
-    @apply bg-[#050505] text-white antialiased selection:bg-emerald-400 selection:text-black;
-  }
+/* Design: futuristic glassmorphism "portal" — deep navy-teal background,
+   cyan/teal accent, translucent glass panels with lit edges, outlined glowing
+   buttons and floating glass shapes. */
+
+@theme {
+  --color-ink: #040b0f;
+  --shadow-glow: 0 0 0 1px rgba(103, 232, 249, 0.16), 0 0 32px -6px rgba(34, 211, 238, 0.45);
+  --shadow-glow-sm: 0 0 18px -4px rgba(34, 211, 238, 0.55);
 }
 
 @theme inline {
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6.5rem;
+  }
+  body {
+    @apply bg-ink text-white antialiased selection:bg-cyan-300 selection:text-black;
+    overflow-x: clip;
+  }
+}
+
+@layer components {
+  /* Page-wide ambient light, fixed behind everything. */
+  .ambient {
+    background:
+      radial-gradient(60rem 38rem at 8% -8%, rgba(34, 211, 238, 0.14), transparent 62%),
+      radial-gradient(48rem 40rem at 100% 22%, rgba(20, 184, 166, 0.09), transparent 62%),
+      radial-gradient(56rem 46rem at 20% 72%, rgba(8, 145, 178, 0.09), transparent 62%),
+      radial-gradient(52rem 40rem at 92% 108%, rgba(34, 211, 238, 0.11), transparent 62%),
+      linear-gradient(180deg, #06141b 0%, #040b0f 48%, #050f14 100%);
+  }
+
+  /* The big outer frame every page sits in. */
+  .portal {
+    position: relative;
+    border-radius: 2rem;
+    border: 1px solid rgba(165, 243, 252, 0.09);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.01) 30%, rgba(255, 255, 255, 0.012));
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.06),
+      0 0 0 1px rgba(0, 0, 0, 0.35),
+      0 50px 140px -50px rgba(34, 211, 238, 0.18);
+  }
+  @media (max-width: 639px) {
+    .portal {
+      border-radius: 1.5rem;
+    }
+  }
+
+  /* Glass panel: translucent fill, faint border, lit top-left edge. */
+  .glass {
+    position: relative;
+    background: linear-gradient(155deg, rgba(255, 255, 255, 0.075) 0%, rgba(255, 255, 255, 0.025) 38%, rgba(255, 255, 255, 0.014) 62%, rgba(255, 255, 255, 0.04) 100%);
+    border: 1px solid rgba(165, 243, 252, 0.09);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.06),
+      0 30px 60px -32px rgba(0, 0, 0, 0.75);
+  }
+  .glass::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(140deg, rgba(165, 243, 252, 0.42), rgba(165, 243, 252, 0.06) 28%, transparent 55%, rgba(165, 243, 252, 0.05) 80%, rgba(165, 243, 252, 0.22));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+  .glass-blur {
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    backdrop-filter: blur(18px) saturate(140%);
+  }
+  /* A quieter block inside a glass panel. */
+  .glass-inner {
+    background: rgba(255, 255, 255, 0.022);
+    border: 1px solid rgba(165, 243, 252, 0.07);
+  }
+
+  /* Outlined glowing button (primary). */
+  .btn-glow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.85rem 1.6rem;
+    border-radius: 0.8rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #ecfeff;
+    background: linear-gradient(180deg, rgba(34, 211, 238, 0.18), rgba(34, 211, 238, 0.06));
+    border: 1px solid rgba(103, 232, 249, 0.7);
+    box-shadow: 0 0 24px -4px rgba(34, 211, 238, 0.6), inset 0 0 14px rgba(34, 211, 238, 0.18);
+    transition: box-shadow 0.25s, background 0.25s, border-color 0.25s;
+  }
+  .btn-glow:hover {
+    background: linear-gradient(180deg, rgba(34, 211, 238, 0.3), rgba(34, 211, 238, 0.12));
+    border-color: #a5f3fc;
+    box-shadow: 0 0 36px -2px rgba(34, 211, 238, 0.8), inset 0 0 18px rgba(34, 211, 238, 0.26);
+  }
+
+  /* Outlined quiet button (secondary). */
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.85rem 1.6rem;
+    border-radius: 0.8rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #e5e5e5;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(165, 243, 252, 0.18);
+    transition: border-color 0.25s, color 0.25s, background 0.25s;
+  }
+  .btn-ghost:hover {
+    color: #fff;
+    border-color: rgba(103, 232, 249, 0.5);
+    background: rgba(34, 211, 238, 0.06);
+  }
+
+  .btn-glow:focus-visible,
+  .btn-ghost:focus-visible,
+  .icon-btn:focus-visible {
+    outline: 2px solid #a5f3fc;
+    outline-offset: 3px;
+  }
+
+  /* Small round glass icon button (social links, menu). */
+  .icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 9999px;
+    color: #a3a3a3;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(165, 243, 252, 0.12);
+    transition: color 0.2s, border-color 0.2s, box-shadow 0.2s;
+  }
+  .icon-btn:hover {
+    color: #fff;
+    border-color: rgba(103, 232, 249, 0.5);
+    box-shadow: 0 0 16px -2px rgba(34, 211, 238, 0.5);
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.2rem 0.7rem;
+    font-size: 0.72rem;
+    line-height: 1.1rem;
+    color: #d4d4d4;
+    background: rgba(165, 243, 252, 0.04);
+    border: 1px solid rgba(165, 243, 252, 0.11);
+    border-radius: 9999px;
+  }
+
+  .text-glow {
+    text-shadow: 0 0 30px rgba(34, 211, 238, 0.5);
+  }
+
+  /* Faint blueprint grid. */
+  .grid-faint {
+    background-image:
+      linear-gradient(rgba(103, 232, 249, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(103, 232, 249, 0.035) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+
+  /* Hero portrait: the dark studio backdrop fades into the page. */
+  .portrait-fade {
+    -webkit-mask-image:
+      linear-gradient(to bottom, transparent 0%, #000 9%, #000 56%, transparent 96%),
+      linear-gradient(to right, transparent 0%, #000 18%, #000 70%, transparent 98%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(to bottom, transparent 0%, #000 9%, #000 56%, transparent 96%),
+      linear-gradient(to right, transparent 0%, #000 18%, #000 70%, transparent 98%);
+    mask-composite: intersect;
+  }
+  .portrait-tint {
+    background: radial-gradient(ellipse 33% 30% at 42% 31%, transparent 62%, rgba(14, 116, 144, 0.75) 100%);
+    mix-blend-mode: color;
+  }
+  .portrait-shade {
+    background: radial-gradient(ellipse 40% 36% at 42% 33%, transparent 58%, rgba(4, 14, 19, 0.6) 100%);
+  }
+
+  /* Floating glass shapes. */
+  .float {
+    transform: rotate(var(--r, 0deg));
+    animation: float var(--dur, 10s) ease-in-out var(--delay, 0s) infinite;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(var(--r, 0deg));
+  }
+  50% {
+    transform: translate3d(0, -14px, 0) rotate(calc(var(--r, 0deg) + 7deg));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .float {
+    animation: none;
+  }
 }

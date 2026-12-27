@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
+import Portal from "@/components/Portal";
 import { profile } from "@/content/profile";
 
 export default function PrivacyPolicy() {
@@ -49,30 +50,31 @@ export default function PrivacyPolicy() {
   `;
 
   return (
-    <main className="min-h-screen bg-[#050505] text-neutral-300 py-24 px-8">
-      <div className="max-w-3xl mx-auto">
-        <Link
-          href="/"
-          className="inline-flex items-center gap-2 text-neutral-500 hover:text-white mb-12 transition-colors"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          Back to Home
-        </Link>
+    <main className="text-neutral-300">
+      <Portal>
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 md:px-10 pt-28 md:pt-36 pb-16">
+          <Link href="/" className="btn-ghost px-4 py-2 mb-8 md:mb-10">
+            <ArrowLeft className="w-4 h-4" />
+            Back to Home
+          </Link>
 
-        <div
-          className="
-            text-sm leading-relaxed text-neutral-400 
-            [&>h1]:text-4xl [&>h1]:font-bold [&>h1]:text-white [&>h1]:mb-8 
-            [&>h2]:text-2xl [&>h2]:font-semibold [&>h2]:text-white [&>h2]:mt-12 [&>h2]:mb-4 
-            [&>h3]:text-xl [&>h3]:font-medium [&>h3]:text-white [&>h3]:mt-8 [&>h3]:mb-3 
-            [&>h4]:text-lg [&>h4]:font-medium [&>h4]:text-neutral-300 [&>h4]:mt-6 [&>h4]:mb-2 
-            [&>p]:mb-4 
-            [&>ul]:list-disc [&>ul]:pl-5 [&>ul]:mb-4 [&>li]:mb-1
-            [&>a]:text-blue-400 [&>a]:underline [&>a]:underline-offset-4 hover:[&>a]:text-blue-300
-          "
-          dangerouslySetInnerHTML={{ __html: privacyHtml }}
-        />
-      </div>
+          <div
+            className="
+              glass rounded-3xl p-6 md:p-12
+              text-sm leading-relaxed text-neutral-400 
+              [&>h1]:text-4xl [&>h1]:font-bold [&>h1]:text-white [&>h1]:mb-8 [&>h1]:pb-6 [&>h1]:border-b [&>h1]:border-cyan-100/10
+              [&>h2]:text-2xl [&>h2]:font-semibold [&>h2]:text-white [&>h2]:mt-12 [&>h2]:mb-4 [&>h2]:pl-4 [&>h2]:border-l-2 [&>h2]:border-cyan-300/70
+              [&_strong]:text-neutral-200 [&_li]:marker:text-cyan-300/70 
+              [&>h3]:text-xl [&>h3]:font-medium [&>h3]:text-white [&>h3]:mt-8 [&>h3]:mb-3 
+              [&>h4]:text-lg [&>h4]:font-medium [&>h4]:text-neutral-300 [&>h4]:mt-6 [&>h4]:mb-2 
+              [&>p]:mb-4 
+              [&>ul]:list-disc [&>ul]:pl-5 [&>ul]:mb-4 [&>li]:mb-1
+              [&>a]:text-cyan-300 [&>a]:underline [&>a]:underline-offset-4 hover:[&>a]:text-cyan-200
+            "
+            dangerouslySetInnerHTML={{ __html: privacyHtml }}
+          />
+        </div>
+      </Portal>
     </main>
   );
 }

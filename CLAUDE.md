@@ -27,9 +27,9 @@ Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 4 · framer-mo
 | `content/projects.ts` | All 9 projects (order = display order; `featured: true` = big cards). Fields: slug, media folder, title, subtitle, summary, year, role, context, cover index, overview, built, architecture (flow nodes), stack, recognition, links, note |
 | `content/media.ts` | GENERATED list of photos/videos with pixel sizes per folder in `public/projects/`. Regenerate when files change (script in docs/HANDOFF.md) |
 | `public/projects/<folder>/` | Web-ready photos (`<folder>-NN.jpg`), compressed videos (`<folder>-video-NN.mp4`) and posters (`-poster.jpg`) |
-| `app/page.tsx` | Home: Hero → Projects → Pipeline ("How I build") → Technologies → Experience → Recognition → Footer |
+| `app/page.tsx` | Home: Hero → Projects → Pipeline ("How I build") + Technologies side by side → Experience + Recognition side by side → Footer |
 | `app/projects/[slug]/page.tsx` | Project page: facts, hero with blurred backdrop, overview, stack, recognition, gallery (user wants it right under overview/stack), "What I built", flow diagram, prev/next |
-| `components/` | Header (mobile menu), Hero (animated PCB traces), Pipeline, Projects, Technologies, Experience, Recognition, Footer, Gallery (lightbox + video), FlowDiagram, SectionTitle |
+| `components/` | Header (floating glass bar, active-section glow, mobile menu), Hero (glass panel, blended portrait, floating cards, PCB traces), Pipeline, Projects, Technologies, Experience, Recognition, Footer, Gallery (lightbox + video), FlowDiagram, SectionTitle, Portal (page frame), GlassShape (+ GlassDefs), MotionProvider |
 | `app/contacts`, `app/privacy` | Copied from the old portfolio (keep them; legal pages) |
 | `app/not-found.tsx` | Dark 404 page (Next's default one is white in light mode) |
 | `photos of projects/` | The user's ORIGINAL photos/videos. Never edit. Gitignored. |
@@ -43,7 +43,7 @@ Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 4 · framer-mo
 4. **ProBuy Inc. / WeldFlow** may be named (user confirmed). Use real photos only for the container; the slide image of a white container is a rendering — don't present it as a photo.
 5. **Faces** in photos/videos are OK to publish (user confirmed).
 6. **Resume sections:** use certifications freely; education and publications only lightly; **never** show references.
-7. Keep the visual language of the old site: background `#050505`, emerald accent (`emerald-400/500`), cyan glow, Geist, glassy `bg-white/[0.03]` cards, mono kickers.
+7. Visual language (user decision 2026-12-26, replaces the old emerald look): futuristic glassmorphism "portal" — deep navy-teal background (`bg-ink` + fixed `.ambient` glow), cyan/teal accent (`cyan-300/400`), every page inside the `Portal` frame, `.glass` panels with lit edges, outlined glowing `.btn-glow` buttons, floating `GlassShape`s, Geist, mono kickers. Reuse the classes in `app/globals.css`; don't bring emerald back. Amber stays for awards.
 8. Don't put `secrets.h`, `.env` or certificate content from the user's other repos anywhere in this project.
 9. Deleting files on the user's Mac may be blocked; if so, tell the user which files to delete.
 10. Before finishing: `npm run build` and `npm run lint` pass; check pages at 1440px and 390px width.

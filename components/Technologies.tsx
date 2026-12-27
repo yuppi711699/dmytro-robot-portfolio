@@ -32,38 +32,40 @@ export default function Technologies() {
   };
 
   return (
-    <section id="technologies" className="w-full max-w-7xl mx-auto px-6 md:px-8 py-16 md:py-24">
-      <SectionTitle kicker="Skills" title="Tools I work with" />
+    <section id="technologies" className="glass rounded-3xl p-5 sm:p-8 md:p-10 h-full">
+      <SectionTitle compact kicker="Skills" title="Tools I work with" />
 
       <motion.div
         variants={container}
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, margin: "-80px" }}
-        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+        className="flex flex-col gap-7"
       >
         {profile.technologies.map((cat, idx) => (
-          <motion.div
-            key={cat.label}
-            variants={item}
-            className={`p-6 rounded-2xl bg-white/[0.03] border border-white/[0.06] ${idx === 0 ? "md:col-span-2 lg:col-span-1 lg:row-span-2 border-emerald-500/20" : ""}`}
-          >
-            <h3 className={`font-semibold mb-5 ${idx === 0 ? "text-emerald-400" : "text-white"}`}>{cat.label}</h3>
-            <div className="grid grid-cols-2 gap-3">
+          <motion.div key={cat.label} variants={item}>
+            <h3 className={`flex items-center gap-3 text-sm font-semibold mb-3 ${idx === 0 ? "text-cyan-300" : "text-white"}`}>
+              {cat.label}
+              <span aria-hidden className="flex-1 h-px bg-gradient-to-r from-cyan-100/15 to-transparent" />
+            </h3>
+            <ul className="grid grid-cols-[repeat(auto-fill,minmax(4.9rem,1fr))] gap-2">
               {cat.items.map((t) => {
                 const Icon = iconMap[t.icon] ?? Cpu;
                 return (
-                  <div key={t.name} className="flex items-center gap-2.5 text-sm text-neutral-300">
-                    <Icon className="w-4 h-4 text-neutral-400 shrink-0" />
-                    <span>{t.name}</span>
-                  </div>
+                  <li
+                    key={t.name}
+                    className="group glass-inner rounded-xl h-[5.25rem] px-1.5 flex flex-col items-center justify-center gap-2 text-center transition-[border-color,box-shadow] duration-300 hover:border-cyan-300/40 hover:shadow-glow-sm"
+                  >
+                    <Icon className={`w-6 h-6 shrink-0 transition-colors ${idx === 0 ? "text-cyan-300" : "text-cyan-100/70 group-hover:text-cyan-200"}`} />
+                    <span className="text-[11px] leading-tight text-neutral-300">{t.name}</span>
+                  </li>
                 );
               })}
-            </div>
+            </ul>
             {idx === 0 ? (
-              <div className="mt-6 pt-5 border-t border-white/5 flex flex-wrap gap-1.5">
+              <div className="mt-4 flex flex-wrap gap-1.5">
                 {profile.hardwareSkills.map((s) => (
-                  <span key={s} className="px-2 py-0.5 text-[11px] font-mono text-neutral-300 bg-white/5 rounded border border-white/10">
+                  <span key={s} className="px-2 py-0.5 text-[11px] font-mono text-neutral-300 bg-cyan-50/[0.03] rounded border border-cyan-100/10">
                     {s}
                   </span>
                 ))}

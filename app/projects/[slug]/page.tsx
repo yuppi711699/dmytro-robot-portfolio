@@ -6,6 +6,8 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Award, BookOpen, Check, Lock } fro
 import Gallery from "@/components/Gallery";
 import FlowDiagram from "@/components/FlowDiagram";
 import Footer from "@/components/Footer";
+import Portal from "@/components/Portal";
+import GlassShape from "@/components/GlassShape";
 import { projects, getProject } from "@/content/projects";
 import { media } from "@/content/media";
 
@@ -41,124 +43,148 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
     p.context ? { k: "Context", v: p.context } : null,
   ].filter(Boolean) as { k: string; v: string }[];
 
+  const kicker = "flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.24em] text-cyan-300";
+  const kickerLine = <span aria-hidden className="w-8 h-px bg-gradient-to-r from-cyan-300/70 to-transparent" />;
+
   return (
-    <main className="bg-[#050505] min-h-screen">
-      <article className="max-w-6xl mx-auto px-6 md:px-8 pt-32">
-        <Link href="/#projects" className="inline-flex items-center gap-2 text-neutral-500 hover:text-white mb-10 transition-colors text-sm">
-          <ArrowLeft className="w-4 h-4" /> All projects
-        </Link>
+    <main>
+      <Portal>
+        <article className="relative px-4 sm:px-6 md:px-10 pt-24 md:pt-32">
+          <GlassShape kind="cube" rotate={12} duration={11} className="z-30 w-14 h-14 md:w-24 md:h-24 -right-3 md:-right-10 top-24 md:top-28" />
+          <GlassShape kind="pyramid" rotate={-10} duration={10} delay={1} className="z-30 hidden md:block w-14 h-14 -left-7 top-[34rem]" />
+          <GlassShape kind="ring" rotate={16} duration={13} delay={2} className="z-0 hidden md:block w-12 h-12 right-[30%] top-[9rem]" />
 
-        <header className="grid grid-cols-1 lg:grid-cols-[3fr_2fr] gap-10 items-end mb-12">
-          <div>
-            <h1 className="text-4xl md:text-6xl font-extrabold tracking-tighter text-white mb-4 leading-[1.05]">{p.title}</h1>
-            <p className="text-xl text-emerald-400/90">{p.subtitle}</p>
-          </div>
-          <dl className="grid gap-3 text-sm">
-            {facts.map((f) => (
-              <div key={f.k} className="flex gap-4 border-b border-white/5 pb-3">
-                <dt className="w-20 shrink-0 font-mono text-xs uppercase tracking-wider text-neutral-500 pt-0.5">{f.k}</dt>
-                <dd className="text-neutral-300">{f.v}</dd>
-              </div>
-            ))}
-          </dl>
-        </header>
+          <Link href="/#projects" className="btn-ghost px-4 py-2 mb-6 md:mb-8">
+            <ArrowLeft className="w-4 h-4" /> All projects
+          </Link>
 
-        {hero ? (
-          <div className="relative w-full aspect-[4/3] md:aspect-[16/9] rounded-3xl overflow-hidden border border-white/[0.06] bg-neutral-900 mb-16">
-            {/* Blurred backdrop so portrait and landscape photos both show uncropped.
-                Eager: with a portrait cover the backdrop is the largest paint (LCP) on the page. */}
-            <Image src={hero.src} alt="" aria-hidden fill loading="eager" sizes="10vw" className="object-cover scale-110 blur-2xl opacity-50" />
-            <Image src={hero.src} alt={p.title} fill preload sizes="(min-width: 1152px) 1152px, 100vw" className="object-contain" />
-          </div>
-        ) : null}
-
-        <div className="grid grid-cols-1 lg:grid-cols-[3fr_2fr] gap-12 mb-20">
-          <section>
-            <h2 className="font-mono text-xs uppercase tracking-[0.2em] text-emerald-400 mb-5">Overview</h2>
-            <div className="space-y-5 text-lg text-neutral-300 font-light leading-relaxed">
-              {p.overview.map((para) => (
-                <p key={para}>{para}</p>
-              ))}
-            </div>
-            {p.note ? (
-              <p className="mt-8 flex items-start gap-2 text-sm text-neutral-500">
-                <Lock className="w-4 h-4 mt-0.5 shrink-0" /> {p.note}
-              </p>
-            ) : null}
-          </section>
-
-          <aside className="space-y-8">
+          <header className="glass glass-blur relative rounded-3xl bg-[#061820]/40 p-6 md:p-10 grid grid-cols-1 lg:grid-cols-[3fr_2fr] gap-8 lg:gap-10 items-end mb-6">
             <div>
-              <h2 className="font-mono text-xs uppercase tracking-[0.2em] text-emerald-400 mb-4">Stack</h2>
-              <div className="flex flex-wrap gap-2">
-                {p.stack.map((t) => (
-                  <span key={t} className="px-3 py-1 text-xs font-medium text-neutral-300 bg-white/5 rounded-full border border-white/10">{t}</span>
-                ))}
+              <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight text-white mb-4 leading-[1.05]">{p.title}</h1>
+              <p className="text-lg md:text-xl text-cyan-300 text-glow">{p.subtitle}</p>
+            </div>
+            <dl className="grid gap-3 text-sm">
+              {facts.map((f) => (
+                <div key={f.k} className="glass-inner rounded-xl px-4 py-3 flex gap-4">
+                  <dt className="w-20 shrink-0 font-mono text-[11px] uppercase tracking-[0.16em] text-cyan-300/80 pt-0.5">{f.k}</dt>
+                  <dd className="text-neutral-200">{f.v}</dd>
+                </div>
+              ))}
+            </dl>
+          </header>
+
+          {hero ? (
+            <div className="glass rounded-3xl p-2 md:p-3 mb-6">
+              <div className="relative w-full aspect-[4/3] md:aspect-[16/9] rounded-2xl overflow-hidden border border-cyan-100/10 bg-neutral-900">
+                {/* Blurred backdrop so portrait and landscape photos both show uncropped.
+                    Eager: with a portrait cover the backdrop is the largest paint (LCP) on the page. */}
+                <Image src={hero.src} alt="" aria-hidden fill loading="eager" sizes="10vw" className="object-cover scale-110 blur-2xl opacity-50" />
+                <Image src={hero.src} alt={p.title} fill preload sizes="(min-width: 1280px) 1200px, 100vw" className="object-contain" />
               </div>
             </div>
-            {p.recognition?.map((r) => (
-              <div key={r.text} className="p-5 rounded-2xl bg-amber-400/[0.06] border border-amber-400/20">
-                <p className="flex items-center gap-2 text-amber-300 font-semibold mb-2 text-sm">
-                  {r.label === "Award" ? <Award className="w-4 h-4" /> : <BookOpen className="w-4 h-4" />} {r.label}
-                </p>
-                <p className="text-sm text-neutral-300 leading-relaxed">{r.text}</p>
-              </div>
-            ))}
-            {p.links?.length ? (
-              <div className="flex flex-col gap-2">
-                {p.links.map((l) => (
-                  <a key={l.href} href={l.href} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-emerald-400 hover:text-emerald-300 font-medium">
-                    {l.label} <ArrowUpRight className="w-4 h-4" />
-                  </a>
+          ) : null}
+
+          <div className="grid grid-cols-1 lg:grid-cols-[3fr_2fr] gap-6 mb-6">
+            <section className="glass rounded-3xl p-6 md:p-10">
+              <h2 className={`${kicker} mb-6`}>Overview {kickerLine}</h2>
+              <div className="space-y-5 text-base md:text-lg text-neutral-300 font-light leading-relaxed">
+                {p.overview.map((para) => (
+                  <p key={para}>{para}</p>
                 ))}
               </div>
-            ) : null}
-          </aside>
-        </div>
+              {p.note ? (
+                <p className="mt-8 flex items-start gap-2 text-sm text-neutral-500">
+                  <Lock className="w-4 h-4 mt-0.5 shrink-0 text-cyan-300/70" /> {p.note}
+                </p>
+              ) : null}
+            </section>
 
-        {files.photos.length + files.videos.length > 0 ? (
-          <section className="mb-20">
-            <h2 className="text-3xl font-bold tracking-tight text-white mb-2">Gallery</h2>
-            <p className="text-neutral-500 mb-8 text-sm">
-              {files.photos.length} {files.photos.length === 1 ? "photo" : "photos"}
-              {files.videos.length ? ` · ${files.videos.length} ${files.videos.length === 1 ? "video" : "videos"}` : ""} — click to enlarge
-            </p>
-            <Gallery photos={files.photos} videos={files.videos} title={p.title} />
+            <aside className="flex flex-col gap-6">
+              <div className="glass rounded-3xl p-6 md:p-8">
+                <h2 className={`${kicker} mb-5`}>Stack {kickerLine}</h2>
+                <div className="flex flex-wrap gap-2">
+                  {p.stack.map((t) => (
+                    <span key={t} className="chip">{t}</span>
+                  ))}
+                </div>
+              </div>
+              {p.recognition?.map((r) => (
+                <div
+                  key={r.text}
+                  className="relative rounded-3xl p-6 bg-gradient-to-br from-amber-400/[0.09] to-amber-400/[0.02] border border-amber-300/25 shadow-[0_0_40px_-18px_rgba(251,191,36,0.5)]"
+                >
+                  <p className="flex items-center gap-2.5 text-amber-300 font-semibold mb-2 text-sm">
+                    <span className="w-8 h-8 rounded-lg flex items-center justify-center bg-amber-400/10 border border-amber-300/30">
+                      {r.label === "Award" ? <Award className="w-4 h-4" /> : <BookOpen className="w-4 h-4" />}
+                    </span>
+                    {r.label}
+                  </p>
+                  <p className="text-sm text-neutral-300 leading-relaxed">{r.text}</p>
+                </div>
+              ))}
+              {p.links?.length ? (
+                <div className="glass rounded-3xl p-6 flex flex-col gap-3">
+                  {p.links.map((l) => (
+                    <a key={l.href} href={l.href} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-cyan-300 hover:text-cyan-200 font-medium">
+                      {l.label} <ArrowUpRight className="w-4 h-4" />
+                    </a>
+                  ))}
+                </div>
+              ) : null}
+            </aside>
+          </div>
+
+          {files.photos.length + files.videos.length > 0 ? (
+            <section className="glass rounded-3xl p-5 md:p-10 mb-6">
+              <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 mb-6 md:mb-8">
+                <h2 className="text-2xl md:text-3xl font-semibold tracking-tight text-white">Gallery</h2>
+                <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-neutral-500">
+                  {files.photos.length} {files.photos.length === 1 ? "photo" : "photos"}
+                  {files.videos.length ? ` · ${files.videos.length} ${files.videos.length === 1 ? "video" : "videos"}` : ""} — click to enlarge
+                </p>
+              </div>
+              <Gallery photos={files.photos} videos={files.videos} title={p.title} />
+            </section>
+          ) : null}
+
+          <section className="glass rounded-3xl p-5 md:p-10 mb-6">
+            <h2 className="text-2xl md:text-3xl font-semibold tracking-tight text-white mb-6 md:mb-8">What I built</h2>
+            <ul className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4">
+              {p.built.map((b) => (
+                <li key={b} className="glass-inner flex gap-3.5 p-4 md:p-5 rounded-2xl text-neutral-300 leading-relaxed transition-colors hover:border-cyan-300/25">
+                  <span className="mt-0.5 w-6 h-6 shrink-0 rounded-full flex items-center justify-center bg-cyan-400/10 border border-cyan-300/40 shadow-glow-sm">
+                    <Check className="w-3.5 h-3.5 text-cyan-300" />
+                  </span>
+                  <span>{b}</span>
+                </li>
+              ))}
+            </ul>
           </section>
-        ) : null}
 
-        <section className="mb-20">
-          <h2 className="text-3xl font-bold tracking-tight text-white mb-8">What I built</h2>
-          <ul className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {p.built.map((b) => (
-              <li key={b} className="flex gap-3 p-5 rounded-2xl bg-white/[0.03] border border-white/[0.06] text-neutral-300 leading-relaxed">
-                <Check className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
-                <span>{b}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
+          {p.architecture ? (
+            <section className="glass rounded-3xl p-5 md:p-10 mb-6 overflow-hidden">
+              <div aria-hidden className="absolute inset-0 grid-faint [mask-image:radial-gradient(ellipse_at_center,#000_30%,transparent_75%)] pointer-events-none" />
+              <h2 className="relative text-2xl md:text-3xl font-semibold tracking-tight text-white mb-8">{p.architecture.title}</h2>
+              <div className="relative">
+                <FlowDiagram nodes={p.architecture.nodes} />
+              </div>
+              {p.architecture.note ? <p className="relative mt-8 text-sm text-neutral-400 max-w-3xl">{p.architecture.note}</p> : null}
+            </section>
+          ) : null}
 
-        {p.architecture ? (
-          <section className="mb-20 p-6 md:p-10 rounded-3xl bg-white/[0.02] border border-white/[0.06]">
-            <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-white mb-8">{p.architecture.title}</h2>
-            <FlowDiagram nodes={p.architecture.nodes} />
-            {p.architecture.note ? <p className="mt-8 text-sm text-neutral-400 max-w-3xl">{p.architecture.note}</p> : null}
-          </section>
-        ) : null}
-
-        <nav className="grid grid-cols-2 gap-4 border-t border-white/10 pt-10">
-          <Link href={`/projects/${prev.slug}`} className="group flex flex-col gap-1">
-            <span className="inline-flex items-center gap-1 font-mono text-xs text-neutral-500"><ArrowLeft className="w-3 h-3" /> Previous</span>
-            <span className="text-white group-hover:text-emerald-300 transition-colors">{prev.title}</span>
-          </Link>
-          <Link href={`/projects/${next.slug}`} className="group flex flex-col gap-1 items-end text-right">
-            <span className="inline-flex items-center gap-1 font-mono text-xs text-neutral-500">Next <ArrowRight className="w-3 h-3" /></span>
-            <span className="text-white group-hover:text-emerald-300 transition-colors">{next.title}</span>
-          </Link>
-        </nav>
-      </article>
-      <Footer />
+          <nav className="grid grid-cols-2 gap-3 md:gap-6 pt-6">
+            <Link href={`/projects/${prev.slug}`} className="glass group flex flex-col gap-1.5 rounded-2xl p-4 md:p-6 transition-[border-color,box-shadow] hover:border-cyan-300/30 hover:shadow-glow">
+              <span className="inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-[0.14em] text-neutral-500"><ArrowLeft className="w-3 h-3" /> Previous</span>
+              <span className="text-sm md:text-base text-white group-hover:text-cyan-200 transition-colors">{prev.title}</span>
+            </Link>
+            <Link href={`/projects/${next.slug}`} className="glass group flex flex-col gap-1.5 items-end text-right rounded-2xl p-4 md:p-6 transition-[border-color,box-shadow] hover:border-cyan-300/30 hover:shadow-glow">
+              <span className="inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-[0.14em] text-neutral-500">Next <ArrowRight className="w-3 h-3" /></span>
+              <span className="text-sm md:text-base text-white group-hover:text-cyan-200 transition-colors">{next.title}</span>
+            </Link>
+          </nav>
+        </article>
+        <Footer />
+      </Portal>
     </main>
   );
 }

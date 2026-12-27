@@ -6,9 +6,11 @@ import { profile } from "@/content/profile";
 
 export default function Experience() {
   return (
-    <section id="experience" className="w-full max-w-5xl mx-auto px-6 md:px-8 py-16 md:py-24">
-      <SectionTitle kicker="Experience" title="Where I've worked" />
-      <ol className="relative border-l border-white/10 ml-2">
+    <section id="experience" className="glass rounded-3xl p-5 sm:p-8 md:p-10 h-full">
+      <SectionTitle compact kicker="Experience" title="Where I've worked" />
+      <div className="relative ml-2">
+        <span aria-hidden className="absolute left-0 top-1 bottom-1 w-px bg-gradient-to-b from-cyan-300/50 via-cyan-300/20 to-transparent" />
+        <ol>
         {profile.experience.map((job) => (
           <motion.li
             key={job.company + job.period}
@@ -16,25 +18,34 @@ export default function Experience() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: "-60px" }}
             transition={{ duration: 0.5 }}
-            className="mb-10 ml-8"
+            className="relative mb-8 last:mb-0 ml-7"
           >
-            <span className="absolute -left-[7px] mt-2 w-3.5 h-3.5 rounded-full bg-[#050505] border-2 border-emerald-500/60" />
-            <div className="flex flex-col md:flex-row md:items-baseline md:justify-between gap-1 mb-2">
-              <h3 className="text-xl font-semibold text-white">
+            <span
+              aria-hidden
+              className="absolute -left-[34px] top-1.5 w-3.5 h-3.5 rounded-full bg-[#06141a] border-2 border-cyan-300/80 shadow-[0_0_10px_rgba(34,211,238,0.6)]"
+            />
+            <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1.5 sm:gap-4 mb-2">
+              <h3 className="text-lg font-semibold text-white leading-snug">
                 {job.position} <span className="text-neutral-500 font-normal">· {job.company}</span>
               </h3>
-              <span className="font-mono text-xs text-neutral-500 shrink-0">{job.period}</span>
+              <span className="self-start shrink-0 font-mono text-[11px] text-cyan-200/80 px-2 py-0.5 rounded-md bg-cyan-400/[0.06] border border-cyan-300/15 whitespace-nowrap">
+                {job.period}
+              </span>
             </div>
             <ul className="space-y-1.5">
               {job.highlights.map((h) => (
-                <li key={h} className="text-neutral-400 font-light leading-relaxed pl-4 relative before:content-[''] before:absolute before:left-0 before:top-[0.7em] before:w-1.5 before:h-px before:bg-neutral-600">
+                <li
+                  key={h}
+                  className="text-sm md:text-[15px] text-neutral-400 font-light leading-relaxed pl-4 relative before:content-[''] before:absolute before:left-0 before:top-[0.75em] before:w-1.5 before:h-px before:bg-cyan-300/50"
+                >
                   {h}
                 </li>
               ))}
             </ul>
           </motion.li>
         ))}
-      </ol>
+        </ol>
+      </div>
     </section>
   );
 }

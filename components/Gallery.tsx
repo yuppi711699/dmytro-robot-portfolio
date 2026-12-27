@@ -72,7 +72,7 @@ export default function Gallery({ photos, videos, title }: { photos: Photo[]; vi
                 openerRef.current = e.currentTarget;
                 setOpen(i);
               }}
-              className="group relative block w-full aspect-[4/3] overflow-hidden rounded-xl border border-white/[0.06] bg-neutral-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+              className="group relative block w-full aspect-[4/3] overflow-hidden rounded-xl border border-cyan-100/10 bg-neutral-900 transition-[border-color,box-shadow] duration-300 hover:border-cyan-300/40 hover:shadow-glow focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
               aria-label={item.kind === "video" ? `Play video ${i + 1} of ${title}` : `Open photo ${i + 1} of ${title}`}
             >
               <Image
@@ -83,8 +83,8 @@ export default function Gallery({ photos, videos, title }: { photos: Photo[]; vi
                 className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
               />
               {item.kind === "video" ? (
-                <span className="absolute inset-0 flex items-center justify-center bg-black/30 group-hover:bg-black/20 transition-colors">
-                  <span className="w-14 h-14 rounded-full bg-emerald-500 text-black flex items-center justify-center shadow-xl">
+                <span className="absolute inset-0 flex items-center justify-center bg-[#04131a]/35 group-hover:bg-[#04131a]/20 transition-colors">
+                  <span className="w-14 h-14 rounded-full bg-cyan-400/15 backdrop-blur-md border border-cyan-300/70 text-cyan-50 flex items-center justify-center shadow-[0_0_28px_-2px_rgba(34,211,238,0.7),inset_0_0_14px_rgba(34,211,238,0.25)]">
                     <Play className="w-6 h-6 ml-0.5" fill="currentColor" />
                   </span>
                 </span>
@@ -100,7 +100,7 @@ export default function Gallery({ photos, videos, title }: { photos: Photo[]; vi
           role="dialog"
           aria-modal="true"
           aria-label={`${title} gallery`}
-          className="fixed inset-0 z-[100] bg-black/95 backdrop-blur-sm flex items-center justify-center p-4 md:p-12"
+          className="fixed inset-0 z-[100] bg-[#030a0e]/95 backdrop-blur-md flex items-center justify-center p-4 md:p-12"
           onClick={close}
         >
           <span tabIndex={0} onFocus={() => focusEdge("last")} className={guardClass} />
@@ -112,7 +112,7 @@ export default function Gallery({ photos, videos, title }: { photos: Photo[]; vi
                 width={current.photo.w}
                 height={current.photo.h}
                 sizes="100vw"
-                className="max-h-full w-auto h-auto object-contain rounded-lg"
+                className="max-h-full w-auto h-auto object-contain rounded-xl border border-cyan-100/10 shadow-[0_0_60px_-20px_rgba(34,211,238,0.4)]"
               />
             ) : (
               <video
@@ -122,19 +122,19 @@ export default function Gallery({ photos, videos, title }: { photos: Photo[]; vi
                 controls
                 autoPlay
                 playsInline
-                className="max-h-full max-w-full rounded-lg"
+                className="max-h-full max-w-full rounded-xl border border-cyan-100/10 shadow-[0_0_60px_-20px_rgba(34,211,238,0.4)]"
               />
             )}
           </div>
-          <button ref={closeRef} type="button" onClick={close} className="absolute top-5 right-5 p-2 text-neutral-300 hover:text-white" aria-label="Close">
-            <X className="w-7 h-7" />
+          <button ref={closeRef} type="button" onClick={close} className="icon-btn absolute top-5 right-5 w-11 h-11" aria-label="Close">
+            <X className="w-5 h-5" />
           </button>
           {items.length > 1 ? (
             <>
               <button
                 type="button"
                 onClick={(e) => { e.stopPropagation(); step(-1); }}
-                className="absolute left-2 md:left-6 top-1/2 -translate-y-1/2 p-3 rounded-full bg-white/10 hover:bg-white/20 text-white"
+                className="icon-btn absolute left-2 md:left-6 top-1/2 -translate-y-1/2 w-12 h-12 text-white"
                 aria-label="Previous"
               >
                 <ChevronLeft className="w-6 h-6" />
@@ -142,12 +142,12 @@ export default function Gallery({ photos, videos, title }: { photos: Photo[]; vi
               <button
                 type="button"
                 onClick={(e) => { e.stopPropagation(); step(1); }}
-                className="absolute right-2 md:right-6 top-1/2 -translate-y-1/2 p-3 rounded-full bg-white/10 hover:bg-white/20 text-white"
+                className="icon-btn absolute right-2 md:right-6 top-1/2 -translate-y-1/2 w-12 h-12 text-white"
                 aria-label="Next"
               >
                 <ChevronRight className="w-6 h-6" />
               </button>
-              <p className="absolute bottom-5 left-1/2 -translate-x-1/2 font-mono text-xs text-neutral-400">
+              <p className="absolute bottom-5 left-1/2 -translate-x-1/2 font-mono text-xs text-cyan-100/80 px-3 py-1 rounded-full bg-white/[0.04] border border-cyan-100/15">
                 {(open ?? 0) + 1} / {items.length}
               </p>
             </>
