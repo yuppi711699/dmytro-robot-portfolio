@@ -32,6 +32,8 @@ Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 4 · framer-mo
 | `components/` | Header (floating glass bar, active-section glow, mobile menu), Hero (glass panel, blended portrait, floating cards, PCB traces), Pipeline, Projects, Technologies, Experience, Recognition, Footer, Gallery (lightbox + video), FlowDiagram, SectionTitle, Portal (page frame), GlassShape (+ GlassDefs), MotionProvider |
 | `app/contacts`, `app/privacy` | Copied from the old portfolio (keep them; legal pages) |
 | `app/not-found.tsx` | Dark 404 page (Next's default one is white in light mode) |
+| `app/opengraph-image.tsx` | The link-preview picture (1200×630: name, tagline, headline, portrait, first stat) that Telegram, LinkedIn, X etc. show for the home/contacts/privacy pages; project pages use their cover photo. Built by `next/og` at build time. Its renderer ignores `inset`, CSS masks on photos and `mix-blend-mode`, so the portrait fades with ink-coloured gradient overlays. Preview it at `/opengraph-image` |
+| `lib/site.ts` | `siteUrl` (Vercel production domain, else localhost), shared by the layout and the preview picture |
 | `photos of projects/` | The user's ORIGINAL photos/videos. Never edit. Gitignored. |
 | `PORTFOLIO_QUESTIONS.md` | The first questionnaire (history only) |
 

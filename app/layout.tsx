@@ -6,11 +6,7 @@ import Header from "@/components/Header";
 import MotionProvider from "@/components/MotionProvider";
 import { GlassDefs } from "@/components/GlassShape";
 import { profile } from "@/content/profile";
-
-
-const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
-  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-  : "http://localhost:3000";
+import { siteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -20,12 +16,15 @@ export const metadata: Metadata = {
   },
   description:
     "Embedded and robotics portfolio: ESP32, STM32 and ATmega firmware, robots, IoT devices with secure cloud links, and the backends behind them.",
+  // The share picture comes from app/opengraph-image.tsx (name, title and portrait).
   openGraph: {
+    type: "website",
+    siteName: profile.name,
     title: `${profile.name} — ${profile.tagline}`,
     description:
       "Robots, embedded firmware and connected devices — from the 3D-printed body to the cloud.",
-    images: ["/projects/bob-desk-robot/bob-desk-robot-01.jpg"],
   },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
