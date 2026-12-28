@@ -30,7 +30,6 @@ export const projects: Project[] = [
     subtitle: "ESP32 companion robot on an event-driven learning platform",
     summary:
       "A 3D-printed desk robot that reacts when a student answers a question. Behind it: a secure MQTT link, Spring Boot and Kotlin services, an AWS pipeline and two Next.js apps.",
-    featured: true,
     role: "Hardware · Firmware · Backend · Cloud · Web",
     cover: 0,
     overview: [
